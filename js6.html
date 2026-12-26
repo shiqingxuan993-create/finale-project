@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let age = Number(prompt("Введіть ваш вік:"));
+
+if (age >= 18 && age <= 100) {
+    alert("Доступ дозволено");
+    
+    let money = +prompt('Яку суму хочете зняти', '');
+    
+    if (money < 50 || money > 3000) {
+        alert('На жаль, Ви можете зняти гроші на суму від 50 грн. до 3000 грн.');
+    } else if (money % 50 == 0) {
+        alert(`Зіберіть свої кошти у сумі ${money} грн!`);
+    } else {
+        alert('У банкоматі немає таких купюр');
+    }
+
+} else {
+    alert("Доступ заборонено");
+}
+    </script>
+</body>
+</html>

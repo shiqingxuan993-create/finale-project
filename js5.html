@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+let targetNumber = prompt("Введите загаданное число от 1 до 50:");
+
+targetNumber = Number(targetNumber);
+if (targetNumber >= 1 && targetNumber <= 50) {
+    let guess = prompt("Спробуйте вгадати число від 1 до 50");
+    guess = Number(guess);
+    
+    let answer;
+    
+    if (guess === targetNumber) {
+        answer = "Вгадав";
+    } else if (guess > targetNumber) {
+        answer = "Менше";
+    } else {
+        answer = "Більше";
+    }
+    
+    alert(answer);
+} else {
+    alert("Помилка! Число має бути в діапазоні від 1 до 50");
+}
+    </script>
+</body>
+</html>
