@@ -1,103 +1,296 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Випускна робота — Портфоліо проєктів</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Випускна робота — Портфоліо проєктів</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 60px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 1150px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: var(--text-main);
+      border-left: 5px solid var(--primary);
+      padding-left: 15px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px -4px rgba(79, 70, 229, 0.15);
+      border-color: #c7d2fe;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .about-box {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e5e7eb;
+    }
+
+    .about-box h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .about-box p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    footer {
+      background-color: #111827;
+      color: #9ca3af;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>Випускна робота</h1>
-        <p class="subtitle">Портфоліо виконаних практичних та лабораторних робіт з JavaScript</p>
-    </header>
+  <header>
+    <h1>Випускна робота</h1>
+    <p>Портфоліо виконаних практичних та лабораторних робіт з JavaScript</p>
+  </header>
 
-    <main class="container">
-        <h2 class="section-title">Виконані роботи</h2>
-        
-        <div class="works-list">
-            <!-- Робота 1 -->
-            <div class="work-card">
-                <h3>Практична №1</h3>
-                <p>Основи синтаксису JavaScript, підключення скриптів та виведення модальних вікон.</p>
-                <a href="js1.html" class="btn" target="_blank">Відкрити js1.html</a>
-            </div>
+  <main>
+    <h2 class="section-title">Виконані роботи</h2>
 
-            <!-- Робота 2 -->
-            <div class="work-card">
-                <h3>Практична №2</h3>
-                <p>Робота з DOM-елементами, змінні та стилізація блоків користувача.</p>
-                <a href="js2.html" class="btn" target="_blank">Відкрити js2.html</a>
-            </div>
-
-            <!-- Робота 3 -->
-            <div class="work-card">
-                <h3>Домашня робота №3</h3>
-                <p>Конкатенація рядків, арифметичні обчислення та лінійні алгоритми.</p>
-                <a href="j3.html" class="btn" target="_blank">Відкрити j3.html</a>
-            </div>
+    <div class="projects-grid">
+      <div class="card">
+        <div>
+          <span class="badge">JavaScript • База</span>
+          <h3>Практична №1</h3>
+          <p>Основи синтаксису JavaScript, підключення скриптів та виведення модальних вікон.</p>
         </div>
-<div class="card"> <!-- или ваш тег/класс карточки из index.html -->
-  <h3>Практична робота №4</h3>
-  <p>Умовні оператори (if / else) та перевірка умов у JavaScript.</p>
-  <a href="js4.html">Відкрити js4.html</a>
-</div>
+        <a href="js1.html" class="btn">Відкрити js1.html →</a>
+      </div>
 
-<div class="card">
-  <h3>Практична робота №5</h3>
-  <p>Оператор вибору switch та логічні операції.</p>
-  <a href="js5.html">Відкрити js5.html</a>
-</div>
+      <div class="card">
+        <div>
+          <span class="badge">DOM та стилі</span>
+          <h3>Практична №2</h3>
+          <p>Робота з DOM-елементами, змінні та стилізація блоків користувача.</p>
+        </div>
+        <a href="js2.html" class="btn">Відкрити js2.html →</a>
+      </div>
 
-<div class="card">
-  <h3>Практична робота №6</h3>
-  <p>Цикли while, do...while та for.</p>
-  <a href="js6.html">Відкрити js6.html</a>
-</div>
+      <div class="card">
+        <div>
+          <span class="badge">Алгоритми</span>
+          <h3>Домашня робота №3</h3>
+          <p>Конкатенація рядків, арифметичні обчислення та лінійні алгоритми.</p>
+        </div>
+        <a href="j3.html" class="btn">Відкрити j3.html →</a>
+      </div>
 
-<div class="card">
-  <h3>Практична робота №7</h3>
-  <p>Вкладені цикли та генерація елементів на сторінці.</p>
-  <a href="js7.html">Відкрити js7.html</a>
-</div>
+      <div class="card">
+        <div>
+          <span class="badge">Умови</span>
+          <h3>Практична №4</h3>
+          <p>Умовні оператори (if / else) та перевірка умов у JavaScript.</p>
+        </div>
+        <a href="js4.html" class="btn">Відкрити js4.html →</a>
+      </div>
 
-<div class="card">
-  <h3>Практична робота №8</h3>
-  <p>Функції, параметри та повернення значень.</p>
-  <a href="js8.html">Відкрити js8.html</a>
-</div>
+      <div class="card">
+        <div>
+          <span class="badge">Логіка</span>
+          <h3>Практична №5</h3>
+          <p>Оператор вибору switch та логічні операції.</p>
+        </div>
+        <a href="js5.html" class="btn">Відкрити js5.html →</a>
+      </div>
 
-<div class="card">
-  <h3>Практична робота №9</h3>
-  <p>Робота з масивами, рядками та подіями форм.</p>
-  <a href="js9.html">Відкрити js9.html</a>
-</div>
-<div class="card"> <!-- замените на ваш тег/класс карточки из index.html -->
-  <h3>Практична робота №10</h3>
-  <p>Обробка подій, робота з об'єктами та масивами даних.</p>
-  <a href="js10.html">Відкрити js10.html</a>
-</div>
+      <div class="card">
+        <div>
+          <span class="badge">Цикли</span>
+          <h3>Практична №6</h3>
+          <p>Цикли while, do...while та for для повторюваних дій.</p>
+        </div>
+        <a href="js6.html" class="btn">Відкрити js6.html →</a>
+      </div>
 
-<div class="card">
-  <h3>Практична робота №11</h3>
-  <p>Валідація форм, регулярні вирази та взаємодія з користувачем.</p>
-  <a href="js11.html">Відкрити js11.html</a>
-</div>
+      <div class="card">
+        <div>
+          <span class="badge">Вкладені цикли</span>
+          <h3>Практична №7</h3>
+          <p>Вкладені цикли та динамічна генерація елементів на сторінці.</p>
+        </div>
+        <a href="js7.html" class="btn">Відкрити js7.html →</a>
+      </div>
 
-<div class="card">
-  <h3>Практична робота №12</h3>
-  <p>Комплексне завдання з JavaScript, таймери та динамічна зміна сторінки.</p>
-  <a href="js12.html">Відкрити js12.html</a>
-</div>
+      <div class="card">
+        <div>
+          <span class="badge">Функції</span>
+          <h3>Практична №8</h3>
+          <p>Створення функцій, передача параметрів та повернення значень.</p>
+        </div>
+        <a href="js8.html" class="btn">Відкрити js8.html →</a>
+      </div>
 
-        <h2 class="section-title">Про проєкт</h2>
-        <p>Ця сторінка є заготовкою для випускної роботи. Тут зібрані всі виконані завдання, що демонструють базові навички роботи з HTML, CSS та JavaScript.</p>
-    </main>
+      <div class="card">
+        <div>
+          <span class="badge">Масиви</span>
+          <h3>Практична №9</h3>
+          <p>Робота з масивами, рядками та обробка подій форм.</p>
+        </div>
+        <a href="js9.html" class="btn">Відкрити js9.html →</a>
+      </div>
 
-    <footer>
-        <p>&copy; 2026. Усі права захищено. Автор випускної роботи.</p>
-    </footer>
+      <div class="card">
+        <div>
+          <span class="badge">Об'єкти</span>
+          <h3>Практична №10</h3>
+          <p>Обробка подій, робота з об'єктами та структурами даних.</p>
+        </div>
+        <a href="js10.html" class="btn">Відкрити js10.html →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Форми</span>
+          <h3>Практична №11</h3>
+          <p>Валідація форм, перевірка даних та взаємодія з користувачем.</p>
+        </div>
+        <a href="js11.html" class="btn">Відкрити js11.html →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Підсумок</span>
+          <h3>Практична №12</h3>
+          <p>Комплексне завдання з JavaScript, таймери та динамічна зміна сторінки.</p>
+        </div>
+        <a href="js12.html" class="btn">Відкрити js12.html →</a>
+      </div>
+    </div>
+
+    <section class="about-box">
+      <h2>Про проєкт</h2>
+      <p>Ця сторінка є випускною роботою. Тут зібрані всі виконані завдання, що демонструють базові навички роботи з HTML, CSS та JavaScript.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026. Усі права захищено. Автор випускної роботи.</p>
+  </footer>
 
 </body>
 </html>
